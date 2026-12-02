@@ -1,0 +1,10 @@
+data/*
+!data/README.md
+*.pt
+*.pth
+*.onnx
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+wandb/
+runs/
