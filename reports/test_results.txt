@@ -1,0 +1,47 @@
+checkpoint: runs/mt_r18_final/last.pt   test images (fold 0): 1148   min_area: 25
+
+SEGMENTATION  macro Dice (classes 1-5): 0.9140
+          n   dice    iou  precision  recall  n_small  dice_small  fp_rate  mean_pred_px
+class                                                                                   
+1        14  0.803  0.686      0.889   0.757      0.0         NaN      NaN           NaN
+2         2  0.875  0.777      0.889   0.859      0.0         NaN      NaN           NaN
+3      1002  0.956  0.920      0.968   0.961     90.0        0.87      NaN           NaN
+4        72  0.986  0.973      0.989   0.959      0.0         NaN      NaN           NaN
+5         1  0.950  0.905      0.905   1.000      0.0         NaN      NaN           NaN
+6        57    NaN    NaN        NaN     NaN      NaN         NaN      0.0           0.0
+
+CLASSIFICATION  balanced acc 0.9755  macro-F1 0.9776  plain acc 0.9948
+          n  precision  recall     f1
+class                                
+1        14      0.923   0.857  0.889
+2         2      1.000   1.000  1.000
+3      1002      0.998   0.996  0.997
+4        72      0.960   1.000  0.980
+5         1      1.000   1.000  1.000
+6        57      1.000   1.000  1.000
+
+confusion (rows = true):
+        pred_1  pred_2  pred_3  pred_4  pred_5  pred_6
+true_1      12       0       2       0       0       0
+true_2       0       2       0       0       0       0
+true_3       1       0     998       3       0       0
+true_4       0       0       0      72       0       0
+true_5       0       0       0       0       1       0
+true_6       0       0       0       0       0      57
+
+MEASUREMENTS (pixels, largest component, min_area=25)
+gate: 0 defect images wrongly gated as class 6; 0 class 6 images not gated
+          n  med_abs_area_err_%  med_signed_area_err_%  med_abs_diam_err_px  med_abs_diam_err_%  med_box_iou  count_match  missed
+label                                                                                                                            
+1        14              12.854                -12.059               10.043               6.648        0.848        0.357       0
+2         2               9.421                 -2.329                3.571               4.772        0.906        1.000       0
+3      1002               2.623                 -0.163                0.883               1.319        0.953        0.964       0
+4        72               0.746                 -0.477                0.483               0.372        0.984        0.931       0
+5         1              10.547                 10.547                7.199               5.141        0.930        1.000       0
+
+small defects only (total GT area < 0.5% of the image):
+        n  med_abs_area_err_%  med_signed_area_err_%  med_abs_diam_err_px  med_abs_diam_err_%  med_box_iou  count_match  missed
+label                                                                                                                          
+3      90               10.27                 -3.536                1.371               5.274        0.804        0.922       0
+
+median |area err| 2.51%   within +-20%: 95.9%   <0.25x on 1 images, >4x on 1 images
