@@ -1,0 +1,129 @@
+=== 1. Integrity ===
+rows: 4591 | missing files: 0
+image sizes: {(480, 480): 4591} | mask sizes: {(480, 480): 4591}
+masks with soft (non 0/255) edge values: 395 -> we binarise at >127
+masks where faint non-zero pixels cover >1% of the image beyond the >127 mask: 0 []
+exact duplicate files: 0 images in 0 groups
+near-duplicate (16x16 average hash) images: 32 in 16 groups
+exact-duplicate groups with conflicting labels: 0
+  of those hash groups, truly near-identical (mean abs pixel diff < 2): 1 (the 16x16 hash is coarse, so the rest are just similar-looking images)
+
+=== 2. Class distribution ===
+          n    pct
+label             
+1        55   1.20
+2         8   0.17
+3      4008  87.30
+4       289   6.29
+5         4   0.09
+6       227   4.94
+
+=== 3. Image intensity by class ===
+        mean        std         p1          p99      
+        mean  std  mean  std  mean   std   mean   std
+label                                                
+1       99.5  1.5  10.0  2.0  69.6  15.0  110.6   1.5
+2      100.8  1.5   9.1  0.7  68.2  18.4  110.9   2.1
+3       96.0  2.5  12.0  2.3  42.0  18.7  111.2   4.6
+4       96.3  3.7  17.2  5.2  27.2  11.3  126.5  25.6
+5       98.3  3.5  12.1  2.3  35.5  13.0  110.0   2.7
+6       99.9  1.5   8.6  1.0  87.6   3.7  114.6   4.5
+
+=== 4. Black borders ===
+border_right width by class:
+border_right     0    1     2    3
+label                             
+1               17   27     2    9
+2                3    4     0    1
+3             1729  567  1422  290
+4               63  155    36   35
+5                0    4     0    0
+6                8   58   159    2
+border_left width by class:
+border_left     0
+label            
+1              55
+2               8
+3            4008
+4             289
+5               4
+6             227
+border_top width by class:
+border_top     0
+label           
+1             55
+2              8
+3           4008
+4            289
+5              4
+6            227
+border_bottom width by class:
+border_bottom     0
+label              
+1                55
+2                 8
+3              4008
+4               289
+5                 4
+6               227
+
+right-border width vs class 6:
+              n_images  n_class6  pct_of_width_that_is_class6
+border_right                                                 
+0                 1820         8                          0.4
+1                  815        58                          7.1
+2                 1619       159                          9.8
+3                  337         2                          0.6
+best single-width rule for class 6: 'border == 2' -> balanced accuracy 0.683 (0.5 = useless, 1.0 = perfect shortcut)
+Only the right border is ever black (left/top/bottom are always 0). Crop it before training either way.
+
+=== 5. Saved grid_images.png and grid_overlay.png ===
+
+=== 6. Mask statistics ===
+empty masks per class: {6: 226}
+mask area (% of image) per class, non-empty masks:
+        min   25%   50%    75%    max
+label                                
+1      0.24  4.45  7.95  14.66  36.69
+2      1.58  1.76  1.92   2.01   2.15
+3      0.06  1.12  1.67   2.44  68.88
+4      0.20  4.66  7.37  13.10  84.57
+5      0.98  1.56  2.69   4.38   6.68
+6      0.02  0.02  0.02   0.02   0.02
+number of connected components per mask:
+       min  50%   max
+label                
+1      1.0  3.0  16.0
+2      1.0  3.0   3.0
+3      1.0  1.0  45.0
+4      1.0  1.0   6.0
+5      1.0  1.0   1.0
+6      3.0  3.0   3.0
+masks touching the image edge: {1: 0.78, 2: 1.0, 3: 0.08, 4: 0.09, 5: 0.0, 6: 0.0}
+centroid offset from image centre (fraction of image side), median per class: {1: 0.044, 2: 0.009, 3: 0.075, 4: 0.03, 5: 0.011, 6: 0.091}
+masks below 0.5% of the image: 389 | above 50%: 9
+
+=== 7. Extremes for manual inspection ===
+Saved mask_extremes.png (19 images)
+class 6 non-empty masks: ['8b782473c99742e394df74b430412232']
+
+=== 8. Per-class feature summary ===
+          mean     std  mask_area  n_components  bbox_h  bbox_w
+label                                                          
+1      100.035   9.131      0.079           3.0   348.0   480.0
+2      100.053   8.971      0.019           3.0   413.5   413.5
+3       96.148  11.695      0.017           1.0    72.0    85.0
+4       95.611  16.718      0.074           1.0   130.0   179.0
+5       97.070  11.737      0.027           1.0    75.5   102.5
+6      100.085   8.202      0.000           0.0     8.0    16.0
+
+=== 9. Split planning: images per class per fold (stratified, K=4) ===
+col_0     0     1     2     3
+label                        
+1        14    14    14    13
+2         2     2     2     2
+3      1002  1002  1002  1002
+4        73    72    72    72
+5         1     1     1     1
+6        57    57    57    56
+Classes with fewer than ~20 images will have per-class metrics too noisy to trust; report them separately.
