@@ -1,0 +1,10 @@
+# torch/torchvision are taken from the system install (CUDA build); the venv is created with --system-site-packages
+numpy
+pandas
+scipy
+opencv-python-headless
+matplotlib
+scikit-learn
+segmentation-models-pytorch
+timm
+albumentations
