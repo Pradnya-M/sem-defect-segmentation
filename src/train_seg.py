@@ -8,12 +8,10 @@ Outputs go to runs/<name>/ : metrics.csv, best.pt, best_per_class.csv, config.js
 """
 import argparse
 import json
-import random
 import time
 from pathlib import Path
 
 import matplotlib
-import numpy as np
 import pandas as pd
 import segmentation_models_pytorch as smp
 import torch
@@ -24,15 +22,9 @@ import matplotlib.pyplot as plt
 from dataset import make_loaders
 from losses import LOSSES
 from metrics import batch_counts, summarize
+from utils import seed_everything
 
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def seed_everything(seed):
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
 
 
 @torch.no_grad()

@@ -33,7 +33,13 @@ def get_split(val_fold=None, test=False):
 
 
 def fix_border(img):
-    """Replace the black right-edge columns with the last real column, so border width cannot leak the class."""
+    """Replace black right-edge columns (column max <= BLACK_THR) with the last real column.
+
+    Known limitation: this only catches ~10% of images. Most images keep a 2-3 px dark strip (column mean ~5 with a few
+    brighter pixels), whose width is a class-6 cue (2 px on most class 6 images, 3 px elsewhere). Neutralising the strip at
+    inference on validation folds did not change class 6 recall/precision, so the trained models do not rely on it.
+    Overwriting the last 3 columns for every image would remove it, but the trained weights depend on the current behaviour.
+    """
     dark = img.max(axis=0) <= BLACK_THR
     w = 0
     while w < len(dark) and dark[-1 - w]:
